@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Support Ticketing</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎫 SupportTicketing</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="active">📊 Admin Dashboard</a>
+                <a href="dashboard.html">👤 User View</a>
+                <a href="#" onclick="auth.logout()">🚪 Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1>Admin Dashboard</h1>
+                <div class="user-menu">
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Loading...</div>
+                        <div class="user-role" id="userRole">Admin</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <!-- Admin Stats -->
+                <div class="admin-stats" id="statsContainer">
+                    <div class="admin-stat-card">
+                        <div class="icon">📊</div>
+                        <span class="number">0</span>
+                        <span class="label">Total Tickets</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="icon">⚠️</div>
+                        <span class="number">0</span>
+                        <span class="label">Open Tickets</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="icon">🔄</div>
+                        <span class="number">0</span>
+                        <span class="label">In Progress</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="icon">✅</div>
+                        <span class="number">0</span>
+                        <span class="label">Resolved</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="icon">🚨</div>
+                        <span class="number">0</span>
+                        <span class="label">High Priority</span>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="admin.exportTickets()">
+                        📥 Export Tickets
+                    </button>
+                    <button class="action-btn" onclick="admin.refreshData()">
+                        🔄 Refresh Data
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="statusFilter">Status</label>
+                            <select id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="open">Open</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="on_hold">On Hold</option>
+                                <option value="resolved">Resolved</option>
+                                <option value="closed">Closed</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="priorityFilter">Priority</label>
+                            <select id="priorityFilter">
+                                <option value="">All Priority</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="categoryFilter">Category</label>
+                            <select id="categoryFilter">
+                                <option value="">All Categories</option>
+                                <!-- Categories will be populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="assignedFilter">Assigned To</label>
+                            <select id="assignedFilter">
+                                <option value="">All Assignments</option>
+                                <option value="unassigned">Unassigned</option>
+                                <!-- Admins will be populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tickets Table -->
+                <div class="tickets-table-container">
+                    <table class="tickets-table">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Assigned To</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsTable">
+                            <tr>
+                                <td colspan="7" class="text-center">Loading tickets...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Status Modal -->
+    <div id="statusModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Ticket Status</h3>
+                <button class="modal-close" id="closeStatusModal">&times;</button>
+            </div>
+            <form id="statusForm">
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" name="status" required>
+                        <option value="open">Open</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="on_hold">On Hold</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="admin.hideStatusModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Assign Modal -->
+    <div id="assignModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Assign Ticket</h3>
+                <button class="modal-close" id="closeAssignModal">&times;</button>
+            </div>
+            <form id="assignForm">
+                <div class="form-group">
+                    <label for="admin_id">Assign to Admin</label>
+                    <select id="admin_id" name="admin_id" required>
+                        <option value="">Select Admin</option>
+                        <!-- Admins will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="admin.hideAssignModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Assign Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/socket.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

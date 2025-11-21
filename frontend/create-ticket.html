@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Ticket - Support Ticketing</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎫 SupportTicketing</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">📊 Dashboard</a>
+                <a href="create-ticket.html" class="active">➕ Create Ticket</a>
+                <a href="#" onclick="auth.logout()">🚪 Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1>Create New Ticket</h1>
+                <div class="user-menu">
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Loading...</div>
+                        <div class="user-role" id="userRole">User</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="form-container">
+                    <form id="createTicketForm">
+                        <div class="form-group">
+                            <label for="title">Title *</label>
+                            <input type="text" id="title" name="title" required placeholder="Brief description of the issue">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description *</label>
+                            <textarea id="description" name="description" required rows="6" placeholder="Please provide detailed information about your issue. Include steps to reproduce, error messages, and what you were trying to accomplish."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Priority *</label>
+                            <select id="priority" name="priority" required>
+                                <option value="">Select Priority</option>
+                                <option value="low">Low - General question or minor issue</option>
+                                <option value="medium" selected>Medium - Feature request or moderate issue</option>
+                                <option value="high">High - System not working as expected</option>
+                                <option value="urgent">Urgent - Critical system failure</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category_id">Category *</label>
+                            <select id="category_id" name="category_id" required>
+                                <option value="">Select a category</option>
+                                <!-- Categories will be populated by JavaScript -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="attachments">Attachments (Optional)</label>
+                            <input type="file" id="attachments" name="attachments" multiple>
+                            <small>You can attach screenshots or documents that might help us understand your issue better.</small>
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="dashboard.html" class="btn btn-outline">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Create Ticket</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Help Section -->
+                <div class="help-section" style="margin-top: 2rem; padding: 1.5rem; background: #f8fafc; border-radius: 0.5rem;">
+                    <h3>💡 Tips for creating a good ticket:</h3>
+                    <ul style="margin-top: 0.5rem; color: #64748b;">
+                        <li>Be specific and descriptive in your title</li>
+                        <li>Include steps to reproduce the issue</li>
+                        <li>Mention any error messages you received</li>
+                        <li>Specify what you were trying to accomplish</li>
+                        <li>Attach screenshots if relevant</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
